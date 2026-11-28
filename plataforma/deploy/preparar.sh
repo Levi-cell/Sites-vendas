@@ -26,7 +26,7 @@ if [[ -e $dest ]]; then
     echo "Preparação incompleta preservada em $falha/release" >&2
 fi
 install -d -m 755 "$dest"
-cp -R "$src"/{config,vitrines,sites,templates,static,deploy,requirements.txt,manage.py,README.md} "$dest/"
+cp -R "$src"/{config,vitrines,sites,Planilhas,Chatbots,templates,static,deploy,requirements.txt,manage.py,README.md} "$dest/"
 envfile=/etc/vitrines-django/ambiente
 install -d -m 700 /etc/vitrines-django
 if [[ ! -f "$envfile" ]]; then

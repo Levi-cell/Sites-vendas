@@ -28,7 +28,7 @@ import sys
 import tarfile
 from pathlib import PurePosixPath
 
-reservados = {".git", ".idea", ".local", ".venv", "venv", "__pycache__"}
+reservados = {".git", ".idea", ".local", ".venv", "venv", "__pycache__", "privado", "node_modules"}
 with tarfile.open("fonte.tar.gz", "r:gz") as pacote:
     if pacote.pax_headers.get("comment") != sys.argv[1]:
         raise SystemExit("O commit gravado no pacote diverge do commit confirmado.")

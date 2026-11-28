@@ -16,4 +16,8 @@ A manutenção custa **R$ 67,99 por mês** a partir da publicação. Inclui hosp
 4. Registrar em particular o aceite da prévia, do preço, da manutenção e das condições do domínio. Enviar os dados de pagamento na conversa e solicitar o comprovante. O responsável financeiro verifica o crédito antes de registrar o domínio no Registro.br.
 5. Preparar os dados do site na plataforma Django e testar a navegação localmente. Enviar a versão aprovada ao GitHub e instalar essa versão na Lightsail. Conferir o HTTPS do domínio do cliente, as imagens, a mensagem preparada e o número que recebe o contato. Entregar o link e combinar o canal para as alterações mensais.
 
+## Depois da venda do site
+
+Se o salão demonstrar interesse em organizar uma rotina, perguntar como faz esse controle hoje. Se uma planilha atender à necessidade, combinar uma demonstração e orçar a extensão à parte. O chatbot vem em uma conversa posterior, quando o salão manifestar interesse em automatizar parte do atendimento. Levantar as perguntas que a equipe recebe e em quais situações uma pessoa deve assumir. Registrar o aceite e a cobrança de cada extensão em sua própria proposta.
+
 [Modelo do negócio](../MODELO-DE-NEGOCIO.md) · [Roteiro de conversa](roteiro-saloes.md) · [Guia de publicação](../plataforma/README.md)

@@ -3,3 +3,7 @@ __pycache__/
 .env
 var/
 .pytest_cache/
+privado/
+node_modules/
+/Planilhas/**/*.xlsx
+/Planilhas/**/*.xlsm

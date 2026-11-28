@@ -26,10 +26,14 @@ O salão recebe uma proposta separada para novas páginas ou funcionalidades. Ca
 
 Cada site tem seus próprios textos, imagens, canais de contato e domínio na plataforma Django. O Fio de Sol ocupa o subdomínio de demonstração. [Guia da plataforma](plataforma/README.md)
 
-## Confeitarias e extensões
+## Confeitarias
 
-A confeitaria pode contratar um site com sabores, tamanhos e consulta de encomenda por WhatsApp. A vitrine demonstrativa é [Mesa de Amora](plataforma/sites/confeitarias/mesa-de-amora/site.json). O orçamento depende do catálogo e das entregas combinadas.
+A confeitaria pode contratar um site com sabores, tamanhos e consulta de encomenda por WhatsApp. O catálogo pode incluir um PDF de receitas que o estabelecimento aprove para publicação. A vitrine demonstrativa é [Mesa de Amora](plataforma/sites/confeitarias/mesa-de-amora/site.json). O orçamento depende do catálogo e das entregas combinadas.
 
-Planilhas e chatbots são extensões opcionais da criação de sites. A planilha de precificação é entregue em particular, com insumos e margens que a confeitaria autorizar. O chatbot pode atender dúvidas e encaminhar consultas quando houver escopo e canal aprovados. A proposta discrimina implantação, manutenção e eventuais custos de cada extensão.
+## Ordem das ofertas para todos os nichos
 
-Os modelos de planilha e suas fontes ficam em `.local/privado/extensoes/`. O catálogo pode oferecer aos visitantes um PDF de receitas que o estabelecimento aprove.
+1. **Site.** A prospecção, a demonstração e a primeira proposta têm como objetivo vender o site. A proposta especifica criação, manutenção e condições do domínio.
+2. **Planilha.** Depois da venda do site, se o cliente demonstrar interesse em organizar uma tarefa, entender como ele trabalha e oferecer uma planilha em proposta própria. Para uma confeitaria, por exemplo, a planilha pode recalcular o custo de um bolo quando o preço de um ingrediente muda.
+3. **Chatbot.** Em uma etapa posterior, se o cliente demonstrar interesse em automatizar o atendimento, identificar as perguntas recorrentes e como a equipe assume a conversa. Apresentar uma proposta específica para o canal e o fluxo combinados.
+
+Cada extensão é opcional. Combinar escopo, implantação, suporte, preço e eventuais custos recorrentes de cada contratação separadamente. O código de cada empresa segue o mesmo nicho e marca de seu site em `plataforma/Planilhas/<nicho>/<marca>/` e `plataforma/Chatbots/<nicho>/<marca>/`. A planilha com os dados da empresa é entregue em particular.

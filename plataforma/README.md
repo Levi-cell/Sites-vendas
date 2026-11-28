@@ -13,10 +13,18 @@ Uma aplicação Django serve sites de diferentes nichos. Cada domínio é associ
 | `templates/saloes/inicio.html` | Estrutura da página de salão: cabeçalho, apresentação, serviços, galeria e consulta. |
 | `static/saloes/` | CSS responsivo e JavaScript da consulta, compartilhados entre os clientes que escolhem essa apresentação. |
 | `sites/confeitarias/mesa-de-amora/` | Cadastro e acervo da confeitaria demonstrativa Mesa de Amora. |
+| `Planilhas/<nicho>/<marca>/` | Código que gera as planilhas de cada empresa. O [gerador de precificação da Mesa de Amora](Planilhas/confeitarias/mesa-de-amora/) é o primeiro exemplo. |
+| `Chatbots/<nicho>/<marca>/` | Código do atendimento automatizado de cada empresa, conforme o fluxo e o canal contratados. |
 | `templates/confeitarias/` e `static/confeitarias/` | Catálogo de bolos, seleção de tamanho e data, consulta pelo WhatsApp e PDF de receitas. |
 | `deploy/` | Preparação e ativação da aplicação, serviço do sistema e configuração do Nginx. |
 
 O cadastro é carregado ao iniciar o processo. Os sites novos ficam em `sites/<nicho>/<marca>/`. Cadastros planos de instalações anteriores continuam reconhecidos. As marcas usam slugs e domínios únicos em toda a plataforma. Domínios não cadastrados recebem erro, sem cair no primeiro salão da lista. O conteúdo público vem de arquivos versionáveis. Este primeiro produto dispensa banco de dados. O número do WhatsApp do Fio de Sol está em branco por ser uma demonstração. O visitante pode escolher um destinatário ao compartilhar.
+
+### Trabalhar nas extensões de uma empresa
+
+Use o mesmo nicho e o mesmo identificador do site nas três árvores. Por exemplo, `sites/confeitarias/mesa-de-amora/`, `Planilhas/confeitarias/mesa-de-amora/` e `Chatbots/confeitarias/mesa-de-amora/` pertencem à mesma marca. Em salões, use `saloes/fiodesol/`. Ao cadastrar outra empresa, repita esse padrão com o identificador dela.
+
+O código compartilhável e exemplos fictícios ficam na pasta da extensão. Dentro dela, `privado/` guarda insumos, margens, arquivos Excel gerados, conversas e dados da empresa apenas no computador de trabalho. Credenciais de integrações ficam no ambiente de execução. As pastas de extensões acompanham a revisão no GitHub e na VM, fora das rotas e dos arquivos estáticos do site. A geração de uma planilha e a ativação de um bot são operações independentes da publicação das vitrines.
 
 ## Executar no PyCharm ou no PowerShell
 

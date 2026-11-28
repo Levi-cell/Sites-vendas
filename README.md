@@ -5,6 +5,7 @@ Criamos e mantemos sites para negócios locais. Salões e confeitarias têm vitr
 | Onde trabalhar | O que contém |
 | --- | --- |
 | [plataforma](plataforma/README.md) | Aplicação Django, testes e configuração de produção. Cada cliente tem uma pasta em `plataforma/sites/<nicho>/<marca>/`. |
+| [Planilhas](plataforma/Planilhas/) e [Chatbots](plataforma/Chatbots/) | Extensões organizadas pelo mesmo nicho e marca do site. O código fica junto da respectiva empresa. |
 | [comercial](comercial/operacao.md) | Processo de venda e roteiro de atendimento. |
 | [demo](demo/) e [catálogo original](sites/catalogo-trancas/) | Protótipos visuais que deram origem ao Fio de Sol. |
 | [operacoes](operacoes/) | Publicação de uma revisão do GitHub e retorno a uma versão anterior. |
@@ -19,4 +20,4 @@ Abra `C:\vendedor\Venda de sites` como projeto no PyCharm e use `C:\vendedor\ven
 2. Faça o commit e envie a revisão aprovada à branch `main` de [Levi-cell/Sites-vendas](https://github.com/Levi-cell/Sites-vendas).
 3. Na raiz do projeto, execute `./operacoes/publicar.ps1` com a sessão de transporte da Lightsail aberta, ou `./operacoes/publicar.ps1 -DestinoSSH meu-alias` usando o alias configurado no seu SSH. O script confere a revisão com o GitHub e envia o conteúdo versionado para a VM. Veja os [detalhes da implantação e reversão](plataforma/README.md#publicação-e-retorno-de-versão).
 
-O repositório é público. Contatos de clientes, registros de conversa, cobrança, comprovantes, referências de uso interno e arquivos temporários de acesso ficam sob `.local/` no computador. O Git ignora essa pasta, as preferências locais do PyCharm e os ambientes Python.
+O repositório é público. Contatos de clientes, registros de conversa, cobrança, comprovantes, referências de uso interno e arquivos temporários de acesso ficam sob `.local/` no computador. As extensões guardam os dados de trabalho e entregas particulares da empresa na subpasta `privado/` da própria extensão. O Git ignora essas áreas, as preferências locais do PyCharm e os ambientes Python.
