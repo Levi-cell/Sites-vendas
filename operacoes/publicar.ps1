@@ -72,7 +72,9 @@ $arquivo = Join-Path ([IO.Path]::GetTempPath()) "vitrines-$nonce.tar.gz"
 $tempVM = "/tmp/vitrines-git-$nonce"
 $criouPasta = $false
 try {
-    Invoke-Git archive --format=tar.gz "--output=$arquivo" $commit
+    # O Git para Windows pode converter LF para CRLF ao exportar um commit.
+    # A VM deve receber os mesmos bytes armazenados no repositório.
+    Invoke-Git -c core.autocrlf=false -c core.eol=lf archive --format=tar.gz "--output=$arquivo" $commit
     $digest = (Get-FileHash -LiteralPath $arquivo -Algorithm SHA256).Hash.ToLowerInvariant()
     Invoke-NaVM "umask 077 && mkdir -- '$tempVM'"
     $criouPasta = $true
