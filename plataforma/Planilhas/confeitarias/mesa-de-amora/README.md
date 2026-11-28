@@ -1,8 +1,8 @@
 # Mesa de Amora · Precificação de receitas
 
-O [gerador](gerar.mjs) cria o modelo de demonstração em Excel com quatro abas: Preços, Ajustes, Fichas e Insumos. Os exemplos de brigadeiro, beijinho e bolo de fubá usam valores fictícios.
+O [gerador](gerar.mjs) cria o modelo de demonstração em Excel com as abas Preços, Ajustes, Fichas e Insumos. Os exemplos de brigadeiro, beijinho e bolo de fubá usam valores fictícios.
 
-Abra o PowerShell nesta pasta. O gerador usa Node.js e `@oai/artifact-tool`, incluídos no runtime local do Codex. Na primeira execução em uma nova cópia do projeto, conecte as dependências à pasta da empresa:
+Abra o PowerShell nesta pasta. O gerador usa Node.js e `@oai/artifact-tool`, incluídos no runtime local do Codex. O comando prepara as dependências na primeira execução e gera a demonstração.
 
 ```powershell
 $runtime = Join-Path $env:USERPROFILE '.cache\codex-runtimes\codex-primary-runtime\dependencies\node'
