@@ -1,0 +1,27 @@
+[Unit]
+Description=Vitrines de salões (Django)
+After=network.target
+
+[Service]
+Type=exec
+DynamicUser=yes
+WorkingDirectory=/srv/vitrines-django/atual
+EnvironmentFile=/etc/vitrines-django/ambiente
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/srv/vitrines-django/atual/.venv/bin/gunicorn config.wsgi:application --bind 127.0.0.1:18731 --workers 1 --worker-class gthread --threads 2 --timeout 30 --graceful-timeout 10
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=20
+MemoryHigh=160M
+MemoryMax=256M
+TasksMax=32
+UMask=0027
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+
+[Install]
+WantedBy=multi-user.target
