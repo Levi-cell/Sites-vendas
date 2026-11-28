@@ -1,10 +1,15 @@
 import json
 import tempfile
 from copy import deepcopy
+from datetime import timedelta
 from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
 
+from django.conf import settings
+from django.contrib.staticfiles import finders
 from django.core.exceptions import ImproperlyConfigured
 from django.test import SimpleTestCase, override_settings
+from django.utils import timezone
 
 from .apps import verificar_templates
 from .registro import carregar_registro
@@ -165,3 +170,40 @@ class RegistroTests(SimpleTestCase):
         self.site("saloes", ["certo.example"])
         with self.assertRaisesRegex(ImproperlyConfigured, "reservado"):
             carregar_registro(self.raiz)
+
+    def test_slug_deve_ser_unico_entre_nichos(self):
+        for nicho in ("saloes", "confeitarias"):
+            marca = self.site("amora", [f"{nicho}.example"])
+            grupo = self.raiz / nicho
+            grupo.mkdir()
+            marca.rename(grupo / marca.name)
+        with self.assertRaisesRegex(ImproperlyConfigured, "já utilizado"):
+            carregar_registro(self.raiz)
+
+
+class ConfeitariaTests(SimpleTestCase):
+    dominio = "mesa-de-amora.example"
+
+    def test_selecao_por_dominio_com_arquivos_estaticos(self):
+        confeitaria = self.client.get("/", HTTP_HOST=self.dominio)
+        salao = self.client.get("/", HTTP_HOST="fiodesol.3esltech.com")
+        self.assertContains(confeitaria, "Mesa de Amora")
+        self.assertNotContains(salao, "Mesa de Amora")
+        self.assertNotContains(confeitaria, "Fio de Sol")
+        site = settings.VITRINES.por_dominio[self.dominio]
+        for arquivo in (site["photo"], site["recipes"], "confeitarias/inicio.css", "fiodesol/sol.svg"):
+            self.assertTrue(finders.find(arquivo), arquivo)
+
+    def test_consulta_preenche_whatsapp_com_datas_e_opcoes_validas(self):
+        dia = timezone.localdate() + timedelta(days=1)
+        dados = {"produto": "Limão com iogurte", "tamanho": "Pequeno — 8 fatias", "data": dia.isoformat()}
+        pagina = self.client.get("/", dados, HTTP_HOST=self.dominio)
+        url = urlsplit(pagina.context["link_whatsapp"])
+        self.assertEqual((url.scheme, url.netloc, url.path), ("https", "wa.me", "/"))
+        mensagem, = parse_qs(url.query)["text"]
+        for trecho in (dados["produto"], dados["tamanho"], dia.strftime("%d/%m/%Y")):
+            self.assertIn(trecho, mensagem)
+        for mudanca in ({"produto": "inexistente"}, {"tamanho": "especial"}, {"data": "2000-01-01"}):
+            erro = self.client.get("/", dados | mudanca, HTTP_HOST=self.dominio)
+            self.assertTrue(erro.context["pedido"].errors)
+            self.assertNotContains(erro, "https://wa.me/")

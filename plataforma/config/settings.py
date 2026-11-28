@@ -48,7 +48,4 @@ USE_TZ = True
 
 STATIC_URL = "/static/"
 STATIC_ROOT = Path(os.environ.get("STATIC_ROOT") or BASE_DIR / "var" / "static")
-STATICFILES_DIRS = [
-    path for path in [BASE_DIR / "static", *(SITES_DIR / slug / "static" for slug in VITRINES.por_slug)]
-    if path.is_dir()
-]
+STATICFILES_DIRS = [BASE_DIR / "static", *VITRINES.diretorios_estaticos]

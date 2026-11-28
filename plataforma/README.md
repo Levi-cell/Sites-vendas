@@ -1,6 +1,6 @@
 # Plataforma de vitrines Django
 
-Uma aplicação Django serve os sites dos salões. Cada domínio é associado explicitamente a um único site. O primeiro é [Fio de Sol](https://fiodesol.3esltech.com/). A página pública, as fotos e o fluxo do WhatsApp reproduzem a demonstração aprovada.
+Uma aplicação Django serve sites de diferentes nichos. Cada domínio é associado explicitamente a um único site. O primeiro é [Fio de Sol](https://fiodesol.3esltech.com/). A página pública, as fotos e o fluxo do WhatsApp reproduzem a demonstração aprovada.
 
 ## Organização
 
@@ -8,13 +8,15 @@ Uma aplicação Django serve os sites dos salões. Cada domínio é associado ex
 |---|---|
 | `config/` | Configurações da aplicação, URL principal e ponto de entrada WSGI. |
 | `vitrines/` | Lê os cadastros, valida configurações e escolhe o conteúdo pelo domínio da requisição. Inclui testes de isolamento entre marcas. |
-| `sites/fiodesol/site.json` | Domínio, marca, textos, serviços, telefone de atendimento, referências e escolha do template. |
-| `sites/fiodesol/static/fiodesol/` | Fotos e símbolo exclusivos do Fio de Sol. O nome da marca no caminho evita colisões com outros salões. |
+| `sites/saloes/fiodesol/site.json` | Domínio, marca, textos, serviços, telefone de atendimento, referências e escolha do template. |
+| `sites/saloes/fiodesol/static/fiodesol/` | Fotos e símbolo exclusivos do Fio de Sol. O nome da marca no caminho evita colisões com outros salões. |
 | `templates/saloes/inicio.html` | Estrutura da página de salão: cabeçalho, apresentação, serviços, galeria e consulta. |
 | `static/saloes/` | CSS responsivo e JavaScript da consulta, compartilhados entre os clientes que escolhem essa apresentação. |
+| `sites/confeitarias/mesa-de-amora/` | Cadastro e acervo da confeitaria demonstrativa Mesa de Amora. |
+| `templates/confeitarias/` e `static/confeitarias/` | Catálogo de bolos, seleção de tamanho e data, consulta pelo WhatsApp e PDF de receitas. |
 | `deploy/` | Preparação e ativação da aplicação, serviço do sistema e configuração do Nginx. |
 
-O cadastro é carregado ao iniciar o processo. Domínios não cadastrados recebem erro, sem cair no primeiro salão da lista. O conteúdo público vem de arquivos versionáveis. Este primeiro produto dispensa banco de dados. O número do WhatsApp do Fio de Sol está em branco por ser uma demonstração. O visitante pode escolher um destinatário ao compartilhar.
+O cadastro é carregado ao iniciar o processo. Os sites novos ficam em `sites/<nicho>/<marca>/`. Cadastros planos de instalações anteriores continuam reconhecidos. As marcas usam slugs e domínios únicos em toda a plataforma. Domínios não cadastrados recebem erro, sem cair no primeiro salão da lista. O conteúdo público vem de arquivos versionáveis. Este primeiro produto dispensa banco de dados. O número do WhatsApp do Fio de Sol está em branco por ser uma demonstração. O visitante pode escolher um destinatário ao compartilhar.
 
 ## Executar no PyCharm ou no PowerShell
 
@@ -30,9 +32,15 @@ $env:DJANGO_DEV_SITE = 'fiodesol'
 & 'C:\vendedor\venv\Scripts\python.exe' manage.py runserver 127.0.0.1:8000
 ```
 
+## Testar a confeitaria
+
+No PowerShell, defina `$env:DJANGO_DEV_SITE = 'mesa-de-amora'` e execute `main.py` com o mesmo interpretador. O endereço local é <http://127.0.0.1:8000/>. O registro `mesa-de-amora.example` identifica a marca nos testes e na VM. O domínio público da confeitaria será configurado quando houver um endereço escolhido para ela. O formulário prepara a consulta e permite escolher o destinatário do WhatsApp. A planilha de custos é entregue privadamente à confeitaria.
+
+A fotografia do bolo é de [David Holifield no Unsplash](https://unsplash.com/photos/round-chocolate-cake-Yvy24yYCY0o), sob a [licença Unsplash](https://unsplash.com/license). O PDF demonstrativo reúne três receitas autorais.
+
 ## Adicionar outro salão
 
-1. Copie `sites/fiodesol` para `sites/<slug>`. Use identificador minúsculo com letras, números ou hífens. Renomeie também a subpasta de imagens de `static/fiodesol` para `static/<slug>`.
+1. Copie `sites/saloes/fiodesol` para `sites/saloes/<slug>`. Use identificador minúsculo com letras, números ou hífens. Renomeie também a subpasta de imagens de `static/fiodesol` para `static/<slug>`.
 2. Edite o novo `site.json`: atualize `slug`, `domains`, nome, identidade, textos e URLs de imagens (ex.: `novo-salao/modelos.webp`). Use imagens autorizadas. O campo `whatsapp` recebe o número internacional do salão, apenas com dígitos. Para testar a versão demonstrativa, deixe-o vazio.
 3. Mantenha `"template": "saloes/inicio.html"` para usar esse visual. Para pequenas diferenças de estilo, o template aceita `brand.stylesheet`, apontando para um CSS do cliente, dentro do próprio namespace. Para outro tipo de página, crie um template específico. O roteamento continua comum.
 4. Abra o servidor local com `DJANGO_DEV_SITE` igual ao novo slug. Rode os testes, confira as fotos e o destino do botão. Revise o texto de demonstração, as políticas de indexação e os dados de atendimento antes de publicar um cliente real.

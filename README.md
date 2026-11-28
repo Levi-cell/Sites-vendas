@@ -1,17 +1,17 @@
 # Venda de sites
 
-Criamos e mantemos sites para salões e profissionais de beleza. A primeira vitrine é o [Fio de Sol](https://fiodesol.3esltech.com/). A oferta e as etapas de atendimento estão no [modelo de negócio](MODELO-DE-NEGOCIO.md).
+Criamos e mantemos sites para negócios locais. Salões e confeitarias têm vitrines organizadas por nicho. A primeira vitrine é o [Fio de Sol](https://fiodesol.3esltech.com/). A oferta e as etapas de atendimento estão no [modelo de negócio](MODELO-DE-NEGOCIO.md).
 
 | Onde trabalhar | O que contém |
 | --- | --- |
-| [plataforma](plataforma/README.md) | Aplicação Django, testes e configuração de produção. Cada cliente tem uma pasta em `plataforma/sites/`. |
+| [plataforma](plataforma/README.md) | Aplicação Django, testes e configuração de produção. Cada cliente tem uma pasta em `plataforma/sites/<nicho>/<marca>/`. |
 | [comercial](comercial/operacao.md) | Processo de venda e roteiro de atendimento. |
 | [demo](demo/) e [catálogo original](sites/catalogo-trancas/) | Protótipos visuais que deram origem ao Fio de Sol. |
 | [operacoes](operacoes/) | Publicação de uma revisão do GitHub e retorno a uma versão anterior. |
 
 ## Desenvolvimento local
 
-Abra `C:\vendedor\Venda de sites` como projeto no PyCharm e use `C:\vendedor\venv\Scripts\python.exe` como interpretador. Execute `main.py` para abrir o site em <http://127.0.0.1:8000/>. Para alterar o Fio de Sol, edite o [cadastro do salão](plataforma/sites/fiodesol/site.json) e os arquivos correspondentes na plataforma.
+Abra `C:\vendedor\Venda de sites` como projeto no PyCharm e use `C:\vendedor\venv\Scripts\python.exe` como interpretador. Execute `main.py` para abrir o site em <http://127.0.0.1:8000/>. Para alterar o Fio de Sol, edite o [cadastro do salão](plataforma/sites/saloes/fiodesol/site.json) e os arquivos correspondentes na plataforma.
 
 ## Publicação
 
