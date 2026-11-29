@@ -2,7 +2,7 @@
 from .validacao import exigir_textos, validar_arquivo, validar_whatsapp
 
 
-def validar_salao(dados, pasta):
+def validar_salao(dados, pasta, midias=None):
     exigir_textos(dados, "site", "name")
     secoes = {
         "meta": "language title description robots theme_color",
@@ -19,13 +19,13 @@ def validar_salao(dados, pasta):
     }
     for nome, campos in secoes.items():
         exigir_textos(dados.get(nome), nome, campos)
-    validar_arquivo(pasta, "brand.logo", dados["brand"]["logo"])
+    validar_arquivo(pasta, "brand.logo", dados["brand"]["logo"], midias)
     if "stylesheet" in dados["brand"]:
-        validar_arquivo(pasta, "brand.stylesheet", dados["brand"]["stylesheet"])
+        validar_arquivo(pasta, "brand.stylesheet", dados["brand"]["stylesheet"], midias)
     for secao in ("hero", "gallery"):
         foto = dados[secao].get("image")
         exigir_textos(foto, f"{secao}.image", "path alt caption")
-        validar_arquivo(pasta, f"{secao}.image.path", foto["path"])
+        validar_arquivo(pasta, f"{secao}.image.path", foto["path"], midias)
         for dimensao in ("width", "height"):
             medida = foto.get(dimensao)
             if type(medida) is not int or medida < 1:

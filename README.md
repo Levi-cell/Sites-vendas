@@ -1,23 +1,17 @@
 # Venda de sites
 
-Criamos e mantemos sites para negócios locais. Salões e confeitarias têm vitrines organizadas por nicho. A primeira vitrine é o [Fio de Sol](https://fiodesol.3esltech.com/). A oferta e as etapas de atendimento estão no [modelo de negócio](MODELO-DE-NEGOCIO.md).
+Abra esta pasta como projeto no PyCharm. Para ver o site no computador, execute [main.py](main.py) com o interpretador `C:\vendedor\venv\Scripts\python.exe`. Para ver a demonstração online, abra o [Fio de Sol](https://fiodesol.3esltech.com/).
 
-| Onde trabalhar | O que contém |
+## Onde encontro cada coisa?
+
+| Quero… | Abrir |
 | --- | --- |
-| [plataforma](plataforma/README.md) | Aplicação Django, testes e configuração de produção. Cada cliente tem uma pasta em `plataforma/sites/<nicho>/<marca>/`. |
-| [Planilhas](plataforma/Planilhas/) e [Chatbots](plataforma/Chatbots/) | Extensões organizadas pelo mesmo nicho e marca do site. O código fica junto da respectiva empresa. |
-| [comercial](comercial/operacao.md) | Processo de venda e roteiro de atendimento. |
-| [demo](demo/) e [catálogo original](sites/catalogo-trancas/) | Protótipos visuais que deram origem ao Fio de Sol. |
-| [operacoes](operacoes/) | Publicação de uma revisão do GitHub e retorno a uma versão anterior. |
+| Trocar uma foto, um logo ou o PDF de um site | [midias/sites](midias/sites/) → nicho → empresa. Exemplos: [Fio de Sol](midias/sites/saloes/fiodesol/) e [Mesa de Amora](midias/sites/confeitarias/mesa-de-amora/). |
+| Mudar um texto, serviço, produto ou botão de contato | [plataforma/sites](plataforma/sites/) → nicho → empresa → `site.json`. |
+| Alterar o código das páginas | [plataforma](plataforma/README.md). O HTML fica em `templates`, o CSS e o JavaScript em `static` e o código Python em `vitrines`. |
+| Trabalhar na planilha ou no chatbot de uma empresa | [plataforma/Planilhas](plataforma/Planilhas/) ou [plataforma/Chatbots](plataforma/Chatbots/) → mesmo nicho → mesma empresa. |
+| Entender os preços e a ordem das ofertas | [Modelo de negócio](MODELO-DE-NEGOCIO.md). Primeiro vendemos o site. Planilha e chatbot são propostas posteriores, quando houver interesse. |
+| Atender um cliente ou consultar os contatos | [comercial](comercial/). No computador, a lista atual é `prospeccao-saloes-consolidada.xlsx`, nesta pasta. As outras duas listas ficam em `comercial/prospeccao/`. |
+| Aprender a rodar o projeto, publicar uma versão ou rever as demos antigas | [documentacao](documentacao/README.md). Os scripts de publicação ficam em [operacoes](operacoes/). |
 
-## Desenvolvimento local
-
-Abra `C:\vendedor\Venda de sites` como projeto no PyCharm e use `C:\vendedor\venv\Scripts\python.exe` como interpretador. Execute `main.py` para abrir o site em <http://127.0.0.1:8000/>. Para alterar o Fio de Sol, edite o [cadastro do salão](plataforma/sites/saloes/fiodesol/site.json) e os arquivos correspondentes na plataforma.
-
-## Publicação
-
-1. Implemente a mudança na pasta do negócio e rode os testes locais. Revise o que será incluído com `git diff --cached`.
-2. Faça o commit e envie a revisão aprovada à branch `main` de [Levi-cell/Sites-vendas](https://github.com/Levi-cell/Sites-vendas).
-3. Na raiz do projeto, execute `./operacoes/publicar.ps1` com a sessão de transporte da Lightsail aberta, ou `./operacoes/publicar.ps1 -DestinoSSH meu-alias` usando o alias configurado no seu SSH. O script confere a revisão com o GitHub e envia o conteúdo versionado para a VM. Veja os [detalhes da implantação e reversão](plataforma/README.md#publicação-e-retorno-de-versão).
-
-O repositório é público. Contatos de clientes, registros de conversa, cobrança, comprovantes, referências de uso interno e arquivos temporários de acesso ficam sob `.local/` no computador. As extensões guardam os dados de trabalho e entregas particulares da empresa na subpasta `privado/` da própria extensão. O Git ignora essas áreas, as preferências locais do PyCharm e os ambientes Python.
+Os arquivos que contêm dados de clientes ficam no computador. Cada extensão tem sua própria pasta `privado/` para os dados de trabalho e a entrega ao cliente. A pasta `.local/` reúne histórico comercial, referências, testes e arquivos temporários da operação. `.git/` e `.idea/` são usadas pelo Git e pelo PyCharm.

@@ -21,7 +21,7 @@ HOSTS_LOCAIS = ("localhost", "127.0.0.1", "[::1]")
 class Registro:
     por_slug: Mapping
     por_dominio: Mapping
-    diretorios_estaticos: tuple[Path, ...]
+    diretorios_estaticos: tuple[Path | tuple[str, Path], ...]
 
 
 def _dominio(valor):
@@ -70,7 +70,7 @@ def _pastas_de_marcas(raiz):
                 yield marca
 
 
-def carregar_registro(raiz: Path, *, debug=False, site_local=None):
+def carregar_registro(raiz: Path, *, raiz_midias: Path | None = None, debug=False, site_local=None):
     """Carrega todas as marcas uma vez; um arquivo inválido impede a publicação."""
     if not raiz.is_dir():
         raise ImproperlyConfigured(f"Diretório de sites ausente: {raiz}")
@@ -95,10 +95,11 @@ def carregar_registro(raiz: Path, *, debug=False, site_local=None):
             if not isinstance(dados.get("domains"), list) or not dados["domains"]:
                 raise ValueError("domains deve ser uma lista com pelo menos um domínio")
             dados["domains"] = [_dominio(nome) for nome in dados["domains"]]
+            midias = raiz_midias / pasta.relative_to(raiz) if raiz_midias is not None else None
             if dados["template"] == "saloes/inicio.html":
-                validar_salao(dados, pasta)
+                validar_salao(dados, pasta, midias)
             elif dados["template"] == "confeitarias/inicio.html":
-                validar_confeitaria(dados, pasta)
+                validar_confeitaria(dados, pasta, midias)
             site = _congelar(dados)
             for dominio in site["domains"]:
                 if dominio in por_dominio:
@@ -107,6 +108,9 @@ def carregar_registro(raiz: Path, *, debug=False, site_local=None):
             estaticos = pasta / "static"
             if estaticos.exists() and any(entrada.name != slug or not entrada.is_dir() for entrada in estaticos.iterdir()):
                 raise ValueError(f"arquivos da marca devem ficar em static/{slug}/")
+            if midias is not None and midias.is_dir():
+                # O prefixo preserva /static/<marca>/ nas URLs já distribuídas.
+                diretorios_estaticos.append((slug, midias))
             if estaticos.is_dir():
                 diretorios_estaticos.append(estaticos)
             por_slug[slug] = site

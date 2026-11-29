@@ -11,16 +11,22 @@ def exigir_textos(objeto, caminho, campos):
             raise ValueError(f"{caminho}.{campo} deve conter texto")
 
 
-def validar_arquivo(pasta: Path, campo, valor):
+def validar_arquivo(pasta: Path, campo, valor, midias: Path | None = None):
     if not isinstance(valor, str) or "\\" in valor:
         raise ValueError(f"{campo} deve indicar um arquivo da marca")
     relativo = PurePosixPath(valor)
     if len(relativo.parts) < 2 or relativo.parts[0] != pasta.name or ".." in relativo.parts:
         raise ValueError(f"{campo} deve ficar em {pasta.name}/")
-    raiz = (pasta / "static" / pasta.name).resolve()
-    arquivo = (pasta / "static" / Path(*relativo.parts)).resolve()
-    if not arquivo.is_relative_to(raiz) or not arquivo.is_file():
-        raise ValueError(f"{campo}: arquivo da marca ausente ou fora do diretório: {valor!r}")
+    # Mesma precedência usada pelo Django na coleta e na busca dos estáticos.
+    for raiz in (midias, pasta / "static" / pasta.name):
+        if raiz is None:
+            continue
+        arquivo = raiz.joinpath(*relativo.parts[1:]).resolve()
+        if not arquivo.is_relative_to(raiz.resolve()):
+            break
+        if arquivo.is_file():
+            return
+    raise ValueError(f"{campo}: arquivo da marca ausente ou fora do diretório: {valor!r}")
 
 
 def validar_whatsapp(dados):

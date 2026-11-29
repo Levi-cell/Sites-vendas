@@ -1,6 +1,10 @@
 # Materiais de atendimento, identidades, comprovantes e arquivos de trabalho locais
 /.local/
 /.idea/
+/comercial/prospeccao/
+/prospeccao-*.xlsx
+/~$prospeccao-*.xlsx
+/midias/privado/
 .venv/
 venv/
 .env

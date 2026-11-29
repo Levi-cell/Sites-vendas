@@ -24,7 +24,7 @@ O salão recebe uma proposta separada para novas páginas ou funcionalidades. Ca
 5. **Publicar e entregar.** Implementar e testar localmente, registrar a versão no GitHub e publicar essa versão na VM. Conferir o domínio em HTTPS, o catálogo e o destino do botão de atendimento no celular e no computador antes de entregar o link.
 6. **Manter o site.** A equipe combina com o salão as alterações da rodada mensal e aplica a mesma sequência de teste e publicação.
 
-Cada site tem seus próprios textos, imagens, canais de contato e domínio na plataforma Django. O Fio de Sol ocupa o subdomínio de demonstração. [Guia da plataforma](plataforma/README.md)
+Cada site tem seus próprios textos, imagens, canais de contato e domínio na plataforma Django. O Fio de Sol ocupa o subdomínio de demonstração. [Guia de desenvolvimento](documentacao/desenvolvimento.md)
 
 ## Confeitarias
 

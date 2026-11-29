@@ -27,6 +27,8 @@ if [[ -e $dest ]]; then
 fi
 install -d -m 755 "$dest"
 cp -R "$src"/{config,vitrines,sites,Planilhas,Chatbots,templates,static,deploy,requirements.txt,manage.py,README.md} "$dest/"
+install -d -m 755 "$dest/midias"
+cp -R "$src/../midias/sites" "$dest/midias/"
 envfile=/etc/vitrines-django/ambiente
 install -d -m 700 /etc/vitrines-django
 if [[ ! -f "$envfile" ]]; then

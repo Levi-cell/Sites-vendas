@@ -20,4 +20,4 @@ A manutenção custa **R$ 67,99 por mês** a partir da publicação. Inclui hosp
 
 Se o salão demonstrar interesse em organizar uma rotina, perguntar como faz esse controle hoje. Se uma planilha atender à necessidade, combinar uma demonstração e orçar a extensão à parte. O chatbot vem em uma conversa posterior, quando o salão manifestar interesse em automatizar parte do atendimento. Levantar as perguntas que a equipe recebe e em quais situações uma pessoa deve assumir. Registrar o aceite e a cobrança de cada extensão em sua própria proposta.
 
-[Modelo do negócio](../MODELO-DE-NEGOCIO.md) · [Roteiro de conversa](roteiro-saloes.md) · [Guia de publicação](../plataforma/README.md)
+[Modelo do negócio](../MODELO-DE-NEGOCIO.md) · [Roteiro de conversa](roteiro-saloes.md) · [Guia de publicação](../documentacao/publicacao.md)

@@ -22,7 +22,12 @@ if not SECRET_KEY:
     SECRET_KEY = secrets.token_urlsafe(48)
 
 SITES_DIR = BASE_DIR / "sites"
-VITRINES = carregar_registro(SITES_DIR, debug=DEBUG, site_local=os.getenv("DJANGO_DEV_SITE"))
+# A release contém apenas a parte pública da pasta de mídias do negócio.
+MIDIAS_SITES_DIR = BASE_DIR / "midias" / "sites"
+if not MIDIAS_SITES_DIR.is_dir():
+    MIDIAS_SITES_DIR = BASE_DIR.parent / "midias" / "sites"
+VITRINES = carregar_registro(SITES_DIR, raiz_midias=MIDIAS_SITES_DIR, debug=DEBUG,
+                             site_local=os.getenv("DJANGO_DEV_SITE"))
 ALLOWED_HOSTS = list(VITRINES.por_dominio)
 
 INSTALLED_APPS = ["django.contrib.staticfiles", "vitrines.apps.VitrinesConfig"]
@@ -49,3 +54,7 @@ USE_TZ = True
 STATIC_URL = "/static/"
 STATIC_ROOT = Path(os.environ.get("STATIC_ROOT") or BASE_DIR / "var" / "static")
 STATICFILES_DIRS = [BASE_DIR / "static", *VITRINES.diretorios_estaticos]
+STATICFILES_FINDERS = [
+    "vitrines.estaticos.ArquivosDoProjetoFinder",
+    "django.contrib.staticfiles.finders.AppDirectoriesFinder",
+]

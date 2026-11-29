@@ -7,6 +7,7 @@ from urllib.parse import parse_qs, urlsplit
 
 from django.conf import settings
 from django.contrib.staticfiles import finders
+from django.core.management import call_command
 from django.core.exceptions import ImproperlyConfigured
 from django.test import SimpleTestCase, override_settings
 from django.utils import timezone
@@ -170,6 +171,32 @@ class RegistroTests(SimpleTestCase):
         self.site("saloes", ["certo.example"])
         with self.assertRaisesRegex(ImproperlyConfigured, "reservado"):
             carregar_registro(self.raiz)
+
+    def test_coleta_preserva_urls_e_seleciona_apenas_midias_das_marcas_cadastradas(self):
+        antiga = self.site("sol", ["sol.example"])
+        pasta = self.raiz / "saloes" / "sol"
+        pasta.parent.mkdir()
+        antiga.rename(pasta)
+        legado = pasta / "static" / "sol"
+        legado.mkdir(parents=True)
+        (legado / "tema.css").write_bytes(b"body{}")
+        (legado / "foto.webp").write_bytes(b"foto da versao anterior")
+
+        with tempfile.TemporaryDirectory() as temporario:
+            midias = Path(temporario) / "midias"
+            for relativo in ("sites/saloes/sol/foto.webp", "sites/saloes/sem-cadastro/foto.webp",
+                             "prototipos/foto.webp", "privado/pedido.pdf"):
+                arquivo = midias / relativo
+                arquivo.parent.mkdir(parents=True)
+                arquivo.write_bytes(relativo.encode())
+
+            saida = Path(temporario) / "coleta"
+            registro = carregar_registro(self.raiz, raiz_midias=midias / "sites")
+            with override_settings(STATICFILES_DIRS=registro.diretorios_estaticos, STATIC_ROOT=saida):
+                call_command("collectstatic", interactive=False, verbosity=0)
+            self.assertEqual({p.relative_to(saida).as_posix() for p in saida.rglob("*") if p.is_file()},
+                             {"sol/foto.webp", "sol/tema.css"})
+            self.assertEqual((saida / "sol/foto.webp").read_bytes(), b"sites/saloes/sol/foto.webp")
 
     def test_slug_deve_ser_unico_entre_nichos(self):
         for nicho in ("saloes", "confeitarias"):

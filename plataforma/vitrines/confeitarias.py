@@ -6,10 +6,10 @@ from django.utils import timezone
 from .validacao import exigir_textos, validar_arquivo, validar_whatsapp
 
 
-def validar_confeitaria(dados, pasta):
+def validar_confeitaria(dados, pasta, midias=None):
     exigir_textos(dados, "site", "name title description hero_title hero_intro photo photo_alt recipes")
-    validar_arquivo(pasta, "photo", dados["photo"])
-    validar_arquivo(pasta, "recipes", dados["recipes"])
+    validar_arquivo(pasta, "photo", dados["photo"], midias)
+    validar_arquivo(pasta, "recipes", dados["recipes"], midias)
     validar_whatsapp(dados)
     produtos = dados.get("products")
     if not isinstance(produtos, list) or not produtos:
