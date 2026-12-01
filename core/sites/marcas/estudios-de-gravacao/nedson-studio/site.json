@@ -1,0 +1,21 @@
+{
+  "slug": "nedson-studio",
+  "name": "Nédson Studio",
+  "domains": ["nedsonstudio.3esltech.com"],
+  "template": "estudios-de-gravacao/nedson-studio/inicio.html",
+  "whatsapp": "https://wa.me/5575981032198",
+  "instagram": "https://www.instagram.com/nedsonstudio/",
+  "mapa": "https://www.google.com/maps/search/?api=1&query=N%C3%A9dson+St%C3%BAdio&query_place_id=ChIJ79bMzLUhPgcRYj-wFRkxZ2s",
+  "endereco": "Rua Antônio Bonfim Almeida Oliveira, Salgadeira",
+  "cidade": "Santo Antônio de Jesus, BA",
+  "servicos": [
+    {"nome": "Gravação musical", "descricao": "Voz, instrumento ou banda. Conte em que etapa está sua música para conversar sobre a sessão.", "pedido": "Olá, Nédson! Gostaria de consultar uma data para gravação musical."},
+    {"nome": "Jingles", "descricao": "Uma música para a sua marca ou campanha. Leve a ideia, o nome da empresa e a data de lançamento.", "pedido": "Olá, Nédson! Gostaria de um orçamento para produzir um jingle."},
+    {"nome": "Vídeos e clipes", "descricao": "Apresente a música ou a ideia que você quer levar para a tela.", "pedido": "Olá, Nédson! Quero conversar sobre a produção de um vídeo ou clipe."},
+    {"nome": "Lives", "descricao": "Consulte o estúdio sobre o formato, a data e a produção da sua transmissão.", "pedido": "Olá, Nédson! Quero consultar a disponibilidade para produzir uma live."}
+  ],
+  "trabalhos": [
+    {"titulo": "Bianca RD", "descricao": "Uma sessão de gravação nos bastidores do estúdio.", "url": "https://www.instagram.com/nedsonstudio/reel/DectZJCs_dj/"},
+    {"titulo": "Renata Rios", "descricao": "Uma das produções que o estúdio destaca no próprio perfil.", "url": "https://www.instagram.com/nedsonstudio/reel/CokgcFXOh_A/"}
+  ]
+}

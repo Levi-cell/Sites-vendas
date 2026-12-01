@@ -1,0 +1,20 @@
+{
+  "slug": "mesa-de-amora",
+  "domains": ["mesa-de-amora.example"],
+  "template": "confeitarias/mesa-de-amora/inicio.html",
+  "name": "Mesa de Amora",
+  "title": "Mesa de Amora | Bolos por encomenda",
+  "description": "Escolha o sabor e o tamanho do bolo e monte sua consulta de encomenda. Vitrine demonstrativa de confeitaria.",
+  "hero_title": "Hoje tem bolo.",
+  "hero_intro": "Cacau intenso, fruta da estação ou baunilha com limão. Escolha o sabor que vai para a sua mesa.",
+  "photo": "mesa-de-amora/bolo-de-cacau.webp",
+  "photo_alt": "Bolo de chocolate com ganache e velas de 30 anos sobre um suporte branco.",
+  "recipes": "mesa-de-amora/receitas-para-o-cafe.pdf",
+  "products": [
+    {"name": "Cacau com ganache", "description": "Massa de chocolate, recheio de ganache e uma pitada de sal."},
+    {"name": "Baunilha com amora", "description": "Massa leve de baunilha, creme fresco e compota de amoras."},
+    {"name": "Limão com iogurte", "description": "Limão na massa de iogurte e uma cobertura fina de açúcar e raspas."}
+  ],
+  "sizes": ["Pequeno — 8 fatias", "Médio — 14 fatias", "Grande — 22 fatias"],
+  "whatsapp": ""
+}

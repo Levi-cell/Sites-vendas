@@ -6,7 +6,7 @@ import sys
 
 
 if __name__ == "__main__":
-    project = Path(__file__).resolve().parent / "plataforma"
+    project = Path(__file__).resolve().parent / "core"
     env = os.environ.copy()
     env.setdefault("DJANGO_DEBUG", "1")
     env.setdefault("DJANGO_DEV_SITE", "fiodesol")

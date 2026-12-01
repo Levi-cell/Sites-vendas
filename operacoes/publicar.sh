@@ -40,8 +40,8 @@ with tarfile.open("fonte.tar.gz", "r:gz") as pacote:
             raise SystemExit(f"Entrada inesperada no pacote: {item.name!r}")
 PY
 tar -xzf fonte.tar.gz --no-same-owner -C repositorio
-test -f repositorio/plataforma/deploy/preparar.sh
-test -f repositorio/plataforma/deploy/ativar.sh
+test -f repositorio/core/deploy/preparar.sh
+test -f repositorio/core/deploy/ativar.sh
 origem="$fontes/$commit"
 if [[ -e $origem || -L $origem ]]; then
     [[ -d $origem && ! -L $origem ]]
@@ -51,6 +51,6 @@ else
 fi
 printf '%s\n' "$digest" > pacote.sha256
 mv -fT -- pacote.sha256 "$fontes/$commit.sha256"
-bash "$origem/plataforma/deploy/preparar.sh" "$commit"
-bash "$origem/plataforma/deploy/ativar.sh" "$commit"
+bash "$origem/core/deploy/preparar.sh" "$commit"
+bash "$origem/core/deploy/ativar.sh" "$commit"
 echo "Commit publicado: $commit"
