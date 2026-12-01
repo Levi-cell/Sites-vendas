@@ -1,0 +1,101 @@
+:root {
+  color-scheme: light;
+  --papel: #faf7ee;
+  --tinta: #20251f;
+  --folha: #25382e;
+  --ouro: #c8ac74;
+  --linha: #cdc8b8;
+  --serifa: Georgia, "Times New Roman", serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--papel); color: var(--tinta); font: 1rem/1.5 Arial, Helvetica, sans-serif; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 3px solid #1581c4; outline-offset: 4px; }
+img { display: block; max-width: 100%; }
+h1, h2, h3, p, figure, dl, dd, ul { margin: 0; }
+h1, h2, h3, .marca { font-family: var(--serifa); font-weight: 400; }
+em { font-weight: 400; }
+.largura { width: min(1200px, 89%); margin-inline: auto; }
+.pular { position: absolute; z-index: 5; left: 1rem; top: -6rem; padding: .75rem; background: white; }
+.pular:focus { top: .5rem; }
+.cabecalho { border-bottom: 1px solid var(--linha); }
+nav, .links, .acoes, .menu-cta, .botao, figcaption, .secao-intro, .referencias, footer .largura { display: flex; align-items: center; }
+nav { gap: clamp(1.2rem, 4vw, 4rem); min-height: 82px; }
+.marca { display: inline-flex; flex-direction: column; line-height: 1; letter-spacing: -.06em; font-size: 2rem; }
+.marca small { margin-top: .4rem; font: 600 .54rem/1 Arial, sans-serif; letter-spacing: .17em; }
+.links { gap: 2rem; margin-left: auto; font-size: .9rem; }
+.links a:hover, .referencias a:hover, figcaption a:hover { text-decoration: underline; text-underline-offset: .25em; }
+.menu-cta { gap: 1rem; font-weight: bold; border: 1px solid var(--tinta); padding: .55rem 1rem; border-radius: 2rem; }
+.menu-cta:hover { background: var(--tinta); color: var(--papel); }
+.hero { display: grid; grid-template-columns: 1fr .88fr; align-items: center; gap: clamp(2rem, 5.2vw, 6rem); padding-block: clamp(2rem, 4.5vw, 4.5rem); }
+.rotulo { display: flex; align-items: center; gap: .65rem; text-transform: uppercase; font: 700 .69rem/1.5 Arial, sans-serif; letter-spacing: .16em; }
+.rotulo i { height: 1px; width: 2.1rem; background: #967748; }
+h1 { margin: 1.3rem 0; font-size: clamp(3.85rem, 6.9vw, 6.5rem); letter-spacing: -.075em; line-height: .99; }
+h1 em, h2 em { color: #536346; }
+.intro { max-width: 33rem; font-size: clamp(1rem, 1.4vw, 1.22rem); color: #464b41; line-height: 1.65; }
+.acoes { flex-wrap: wrap; gap: 1rem 1.5rem; margin-top: 2rem; }
+.botao { display: inline-flex; justify-content: center; gap: 1.25rem; min-height: 46px; background: var(--folha); color: white; padding: .75rem 1.25rem; border-radius: 2rem; font-size: .92rem; font-weight: 700; }
+.botao:hover { background: #384c3d; }
+.sublinhado { display: inline-block; border-bottom: 1px solid currentColor; padding-block: .45rem; font-size: .91rem; font-weight: 600; }
+.sublinhado span { margin-left: .4rem; }
+.capa { background: #1c251d; color: var(--papel); overflow: hidden; border-radius: 7rem .25rem .25rem .25rem; }
+.capa img { width: 100%; height: clamp(330px, 31vw, 465px); object-fit: cover; object-position: 50% 42%; }
+figcaption { justify-content: space-between; gap: 1rem; padding: .8rem 1.2rem; font-size: .78rem; }
+figcaption a { color: #eed89f; }
+.portfolio { background: #eeeadd; padding: clamp(3rem, 6.2vw, 6rem) 0; }
+.secao-intro { justify-content: space-between; gap: 2rem; align-items: end; margin-bottom: 2rem; }
+h2 { margin: .65rem 0 0; font-size: clamp(2.8rem, 5.4vw, 4.9rem); line-height: 1.03; letter-spacing: -.065em; }
+.secao-intro > p { color: #4e5348; max-width: 24rem; }
+.colecao { list-style: none; padding: 0; border-top: 1px solid #b4b2a3; margin-bottom: 1rem; }
+.colecao li { display: flex; gap: 1.5rem; justify-content: space-between; align-items: center; border-bottom: 1px solid #b4b2a3; padding: 1.1rem 0; }
+.estilo { display: grid; grid-template-columns: minmax(8.5rem, 11rem) 1fr; gap: .8rem; align-items: center; }
+.estilo h3 { font-size: clamp(1.55rem, 2.4vw, 2.15rem); letter-spacing: -.055em; }
+.estilo p { color: #4c5045; font-size: .93rem; }
+.referencias { gap: 1.35rem; flex: none; }
+.referencias a { padding: .5rem 0; font-size: .85rem; }
+.referencias a:last-child { color: #324a38; font-weight: bold; }
+.profissional { display: grid; grid-template-columns: minmax(10rem, 23rem) 1fr; align-items: center; gap: clamp(2rem, 7vw, 8rem); padding-block: clamp(3rem, 7vw, 7rem); }
+.profissional img { width: 100%; height: auto; }
+.profissional p:not(.rotulo) { max-width: 30rem; margin: 1.4rem 0 .8rem; }
+.visita { background: var(--tinta); color: var(--papel); padding: clamp(3rem, 6.2vw, 6rem) 0; }
+.visita-grid { display: grid; grid-template-columns: 1fr .85fr; gap: clamp(2rem, 8vw, 8rem); }
+.visita .rotulo, .visita em { color: var(--ouro); }
+address { font-style: normal; margin: 1.5rem 0 .7rem; }
+.atendimento h3 { font-size: 1.55rem; }
+dl { margin: 1rem 0 1.5rem; }
+dl div { display: flex; gap: 1rem; justify-content: space-between; border-bottom: 1px solid #565a4f; padding: .55rem 0; }
+.visita .botao { background: #ead7af; color: #22261f; }
+footer { font-size: .78rem; color: #525448; }
+footer .largura { justify-content: space-between; gap: .75rem; padding-block: 1.5rem; }
+footer .marca { color: var(--tinta); font-size: 1.6rem; }
+@media (max-width: 900px) {
+  .estilo { display: block; }
+  .secao-intro > p { max-width: 17rem; }
+}
+@media (max-width: 700px) {
+  .largura { width: min(91%, 36rem); }
+  nav { min-height: 66px; justify-content: space-between; }
+  .links { display: none; }
+  .hero, .profissional, .visita-grid { grid-template-columns: 1fr; }
+  .hero { gap: 1.6rem; }
+  h1 { margin: .85rem 0; }
+  .acoes { margin-top: 1.1rem; gap: .5rem 1rem; }
+  .capa { border-top-left-radius: 4.2rem; }
+  .capa img { height: auto; max-height: 25rem; aspect-ratio: 1.22; }
+  .secao-intro { display: block; }
+  .secao-intro > p { max-width: none; margin-top: .8rem; }
+  .colecao li { align-items: start; flex-direction: column; gap: .15rem; }
+  .referencias { gap: 1.7rem; }
+  .profissional { gap: 1.4rem; }
+  .profissional img { max-width: 18rem; }
+}
+@media (max-width: 360px) {
+  h1 { font-size: 3.35rem; }
+  .marca { font-size: 1.75rem; }
+  .botao, .sublinhado { font-size: .85rem; }
+  .acoes { gap: .25rem .65rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

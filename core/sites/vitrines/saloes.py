@@ -4,6 +4,17 @@ from .validacao import exigir_textos, validar_arquivo, validar_whatsapp
 
 def validar_salao(dados, pasta, midias=None):
     exigir_textos(dados, "site", "name")
+    if dados.get("layout") == "portfolio-de-cortes":
+        exigir_textos(dados, "site", "instagram catalogo endereco foto perfil whatsapp")
+        for campo in ("foto", "perfil"):
+            validar_arquivo(pasta, campo, dados[campo], midias)
+        for grupo, campos in (("cortes", "nome descricao galeria mensagem"), ("horarios", "dias periodo")):
+            if not isinstance(dados.get(grupo), list) or not dados[grupo]:
+                raise ValueError(f"{grupo} deve conter pelo menos um item")
+            for indice, item in enumerate(dados[grupo]):
+                exigir_textos(item, f"{grupo}[{indice}]", campos)
+        validar_whatsapp(dados)
+        return
     if dados.get("layout") == "servicos-e-cursos":
         exigir_textos(dados, "site", "instagram mapa endereco horarios whatsapp_oficial foto perfil")
         for campo in ("foto", "perfil"):
