@@ -4,6 +4,12 @@ from .validacao import exigir_textos, validar_arquivo, validar_whatsapp
 
 def validar_salao(dados, pasta, midias=None):
     exigir_textos(dados, "site", "name")
+    if dados.get("layout") == "servicos-e-cursos":
+        exigir_textos(dados, "site", "instagram mapa endereco horarios whatsapp_oficial foto perfil")
+        for campo in ("foto", "perfil"):
+            validar_arquivo(pasta, campo, dados[campo], midias)
+        validar_whatsapp(dados)
+        return
     secoes = {
         "meta": "language title description robots theme_color",
         "brand": "wordmark logo home_label",

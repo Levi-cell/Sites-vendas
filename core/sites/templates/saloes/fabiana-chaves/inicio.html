@@ -1,0 +1,39 @@
+{% load static %}<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#fbf5ee">
+  <meta name="description" content="Prévia para a Fabiana Chaves Academy Nails. Agendamento de unhas e consulta de cursos em Santo Antônio de Jesus.">
+  <title>{{ site.name }} · Santo Antônio de Jesus</title>
+  <link rel="icon" href="{% static site.perfil %}">
+  <link rel="stylesheet" href="{% static 'saloes/fabiana-chaves/inicio.css' %}">
+</head>
+<body>
+  <a class="pular" href="#inicio">Pular para o conteúdo</a>
+  <header class="faixa topo">
+    <div class="marca"><img src="{% static site.perfil %}" alt="" width="44" height="44"><span>Fabiana Chaves<small>Academy Nails</small></span></div>
+    <nav aria-label="Principal"><a href="#cursos">Cursos</a><a href="#visita">Localização</a></nav>
+  </header>
+  <main id="inicio">
+    <section class="capa faixa">
+      <div class="intro"><div class="previa">Prévia ESL Tech · Santo Antônio de Jesus</div>
+        <h1>Unhas em <em>detalhe.</em></h1>
+        <p>Alongamento, manutenção e unhas de noiva na Academy de Fabiana Chaves.</p>
+        <div class="acoes"><a class="botao" href="{{ site.whatsapp_oficial }}">Agendar no WhatsApp</a><a href="#cursos">Ver os cursos</a></div>
+      </div>
+      <figure><img src="{% static site.foto %}" alt="Referência ilustrativa de manicure em rosa suave" fetchpriority="high" width="900" height="1100"><figcaption>Referência de manicure</figcaption></figure>
+    </section>
+    <section class="ensino" id="cursos"><div class="faixa bloco">
+      <div><h2>Aprenda com <em>Fabiana.</em></h2><p>Quem quer trabalhar com unhas pode conversar diretamente com a Academy para escolher uma formação.</p></div>
+      <div class="cursos">
+        <article><h3>Curso para iniciantes</h3><p>Consulte o conteúdo, os materiais e a data da próxima turma.</p><a href="https://wa.me/{{ site.whatsapp }}?text={{ 'Oi! Gostaria de saber como funciona o curso para iniciantes e quando começa a próxima turma em Santo Antônio de Jesus.'|urlencode }}">Perguntar sobre a primeira turma</a></article>
+        <article><h3>Aperfeiçoamento</h3><p>Já atende clientes? Conte qual técnica quer desenvolver para conhecer as opções da Academy.</p><a href="https://wa.me/{{ site.whatsapp }}?text={{ 'Oi! Já trabalho com unhas e quero saber sobre os cursos de aperfeiçoamento em Santo Antônio de Jesus.'|urlencode }}">Consultar o aperfeiçoamento</a></article>
+      </div></div>
+    </section>
+    <section class="visita faixa bloco" id="visita"><div><h2>Visite a <em>Academy.</em></h2><p>{{ site.endereco }}</p><a href="{{ site.mapa }}">Como chegar pelo Google Maps</a></div>
+      <div><h3>Horários de atendimento</h3><p>{{ site.horarios }}. Domingo, fechado.</p><p>Atendimento pelo WhatsApp a partir das 8h30.</p><a href="{{ site.whatsapp_oficial }}">Consultar um horário</a></div>
+    </section>
+  </main>
+  <footer class="faixa"><span>Demonstração da ESL Tech para {{ site.name }}.</span><a href="{{ site.instagram }}">Ver trabalhos no Instagram</a></footer>
+</body>
+</html>
