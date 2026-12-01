@@ -5,7 +5,7 @@ test "$EUID" = 0
 base=/srv/vitrines-django
 marca=${1:?Informe o subdomínio da prévia}
 case "$marca" in
-    nedsonstudio|fabianachaves) ;;
+    nedsonstudio|fabianachaves|emersonestofados) ;;
     *) echo "Prévia desconhecida." >&2; exit 1 ;;
 esac
 host="$marca.3esltech.com"
