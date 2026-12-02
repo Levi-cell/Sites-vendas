@@ -55,13 +55,7 @@ USE_TZ = True
 STATIC_URL = "/static/"
 STATIC_ROOT = Path(os.environ.get("STATIC_ROOT") or BASE_DIR / "var" / "static")
 TEMAS_DIR = SITES_DIR / "static"
-STATICFILES_DIRS = [
-    TEMAS_DIR,
-    *VITRINES.diretorios_estaticos,
-    # As primeiras versões das duas demos publicaram o tema sem a marca na URL.
-    ("saloes", TEMAS_DIR / "saloes" / "fiodesol"),
-    ("confeitarias", TEMAS_DIR / "confeitarias" / "mesa-de-amora"),
-]
+STATICFILES_DIRS = [TEMAS_DIR, *VITRINES.diretorios_estaticos]
 STATICFILES_FINDERS = [
     "sites.vitrines.estaticos.ArquivosDoProjetoFinder",
     "django.contrib.staticfiles.finders.AppDirectoriesFinder",

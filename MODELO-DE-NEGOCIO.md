@@ -4,7 +4,7 @@ O salão divulga seu trabalho nas redes sociais. Quem toca no link da bio encont
 
 ## Salões de beleza
 
-A oferta inicial atende salões, ateliês de cabelo e profissionais de beleza que divulgam seus serviços nas redes sociais e ainda precisam de um site próprio. O Fio de Sol é um salão fictício. Na demonstração, a pessoa pode escolher um serviço, uma referência e um período antes de abrir a conversa. Na entrega ao cliente, o botão aponta para o canal oficial aprovado pelo salão. [Experimentar o Fio de Sol](https://fiodesol.3esltech.com/)
+A oferta inicial atende salões, ateliês de cabelo e profissionais de beleza que divulgam seus serviços nas redes sociais e ainda precisam de um site próprio. Na demonstração, a pessoa pode escolher um serviço, uma referência e um período antes de abrir a conversa. Na entrega ao cliente, o botão aponta para o canal oficial aprovado pelo salão.
 
 ## O que o salão contrata
 
@@ -24,11 +24,11 @@ O salão recebe uma proposta separada para novas páginas ou funcionalidades. Ca
 5. **Publicar e entregar.** Implementar e testar localmente, registrar a versão no GitHub e publicar essa versão na VM. Conferir o domínio em HTTPS, o catálogo e o destino do botão de atendimento no celular e no computador antes de entregar o link.
 6. **Manter o site.** A equipe combina com o salão as alterações da rodada mensal e aplica a mesma sequência de teste e publicação.
 
-Cada site tem seus próprios textos, imagens, canais de contato e domínio na plataforma Django. O Fio de Sol ocupa o subdomínio de demonstração. [Guia de desenvolvimento](documentacao/desenvolvimento.md)
+Cada site tem seus próprios textos, imagens, canais de contato e domínio na plataforma Django. [Guia de desenvolvimento](documentacao/desenvolvimento.md)
 
 ## Confeitarias
 
-A confeitaria pode contratar um site com sabores, tamanhos e consulta de encomenda por WhatsApp. O catálogo pode incluir um PDF de receitas que o estabelecimento aprove para publicação. A vitrine demonstrativa é [Mesa de Amora](plataforma/sites/confeitarias/mesa-de-amora/site.json). O orçamento depende do catálogo e das entregas combinadas.
+A confeitaria pode contratar um site com sabores, tamanhos e consulta de encomenda por WhatsApp. O catálogo pode incluir um PDF de receitas que o estabelecimento aprove para publicação. O orçamento depende do catálogo e das entregas combinadas.
 
 ## Ordem das ofertas para todos os nichos
 

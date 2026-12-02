@@ -2,8 +2,8 @@
 
 | Pasta | Conteúdo |
 | --- | --- |
-| [sites/marcas](sites/marcas/) | Cadastro de cada empresa. Por exemplo, os textos e serviços do Fio de Sol ficam em [saloes/fiodesol/site.json](sites/marcas/saloes/fiodesol/site.json). |
-| [sites/templates](sites/templates/) e [sites/static](sites/static/) | Em ambas, abra primeiro o nicho e depois a empresa. O Fio de Sol tem seu [HTML](sites/templates/saloes/fiodesol/inicio.html), [CSS e JavaScript](sites/static/saloes/fiodesol/). A Mesa de Amora tem seu [HTML](sites/templates/confeitarias/mesa-de-amora/inicio.html) e [CSS](sites/static/confeitarias/mesa-de-amora/inicio.css). |
+| [sites/marcas](sites/marcas/) | Cadastro de cada empresa. |
+| [sites/templates](sites/templates/) e [sites/static](sites/static/) | Em ambas, abra primeiro o nicho e depois a empresa. |
 | [sites/vitrines](sites/vitrines/) | Back-end Python dos sites. [views.py](sites/vitrines/views.py) atende a requisição e monta a página. [registro.py](sites/vitrines/registro.py) carrega os cadastros das empresas. |
 | [config](config/) | [urls.py](config/urls.py) define as rotas do Django. [settings.py](config/settings.py) configura o projeto. |
 | [planilhas](planilhas/) e [chatbots](chatbots/) | Código de cada extensão, por nicho e empresa. |

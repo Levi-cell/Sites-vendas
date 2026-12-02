@@ -15,10 +15,6 @@ SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 ROTULO_DNS = re.compile(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?")
 TEMPLATE = re.compile(r"(?:[a-zA-Z0-9_-]+/)+[a-zA-Z0-9_-]+\.html")
 HOSTS_LOCAIS = ("localhost", "127.0.0.1", "[::1]")
-TEMPLATES_ANTERIORES = {
-    "saloes/inicio.html": "saloes/fiodesol/inicio.html",
-    "confeitarias/inicio.html": "confeitarias/mesa-de-amora/inicio.html",
-}
 
 
 @dataclass(frozen=True, slots=True)
@@ -96,8 +92,7 @@ def carregar_registro(raiz: Path, *, raiz_midias: Path | None = None, debug=Fals
                 raise ValueError(f"slug {slug!r} já utilizado por outra marca")
             template = dados.get("template")
             if not isinstance(template, str) or not TEMPLATE.fullmatch(template):
-                raise ValueError("template deve ser um caminho relativo, como saloes/fiodesol/inicio.html")
-            dados["template"] = TEMPLATES_ANTERIORES.get(template, template)
+                raise ValueError("template deve ser um caminho relativo, como saloes/minha-marca/inicio.html")
             dados["nicho"] = template.split("/", 1)[0]
             if not isinstance(dados.get("domains"), list) or not dados["domains"]:
                 raise ValueError("domains deve ser uma lista com pelo menos um domínio")
@@ -123,8 +118,6 @@ def carregar_registro(raiz: Path, *, raiz_midias: Path | None = None, debug=Fals
             por_slug[slug] = site
         except (OSError, ValueError) as erro:
             raise ImproperlyConfigured(f"{arquivo}: {erro}") from erro
-    if not por_slug:
-        raise ImproperlyConfigured(f"Nenhum site cadastrado em {raiz}")
     if debug and site_local:
         if site_local not in por_slug:
             raise ImproperlyConfigured(f"DJANGO_DEV_SITE não corresponde a um site cadastrado: {site_local!r}")

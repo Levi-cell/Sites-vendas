@@ -1,16 +1,11 @@
 import json
 import tempfile
 from copy import deepcopy
-from datetime import timedelta
 from pathlib import Path
-from urllib.parse import parse_qs, urlsplit
 
-from django.conf import settings
-from django.contrib.staticfiles import finders
 from django.core.management import call_command
 from django.core.exceptions import ImproperlyConfigured
 from django.test import SimpleTestCase, override_settings
-from django.utils import timezone
 
 from .apps import verificar_templates
 from .registro import carregar_registro
@@ -126,7 +121,7 @@ class RegistroTests(SimpleTestCase):
         imagem = {"alt": "Corte em camadas", "caption": "Corte", "width": 300, "height": 400, "path": "teste/foto.webp"}
         opcao = {"value": "", "label": "Sem preferência"}
         dados = {
-            "slug": "teste", "domains": ["teste.example"], "template": "saloes/inicio.html",
+            "slug": "teste", "domains": ["teste.example"], "template": "saloes/teste/inicio.html",
             "name": "Teste", "whatsapp": "5511987654321",
             "meta": textos("language title description robots theme_color"),
             "brand": {**textos("wordmark home_label"), "logo": "teste/logo.svg"},
@@ -146,10 +141,7 @@ class RegistroTests(SimpleTestCase):
         arquivo = pasta / "site.json"
         arquivo.write_text(json.dumps(dados), encoding="utf-8")
         registro = carregar_registro(self.raiz)
-        with override_settings(VITRINES=registro, ALLOWED_HOSTS=["teste.example"]):
-            pagina = self.client.get("/", HTTP_HOST="teste.example")
-            self.assertTemplateUsed(pagina, "saloes/fiodesol/inicio.html")
-            self.assertContains(pagina, '"opening": "Texto de opening"')
+        self.assertEqual(registro.por_slug["teste"]["template"], "saloes/teste/inicio.html")
         for caminho, invalido, erro in [
             (["hero", "title"], " ", "hero.title"),
             (["gallery", "image", "width"], False, "gallery.image.width"),
@@ -209,39 +201,7 @@ class RegistroTests(SimpleTestCase):
         with self.assertRaisesRegex(ImproperlyConfigured, "já utilizado"):
             carregar_registro(self.raiz)
 
-
-class ConfeitariaTests(SimpleTestCase):
-    dominio = "mesa-de-amora.example"
-
-    def test_selecao_por_dominio_com_arquivos_estaticos(self):
-        confeitaria = self.client.get("/", HTTP_HOST=self.dominio)
-        salao = self.client.get("/", HTTP_HOST="fiodesol.3esltech.com")
-        self.assertTemplateUsed(salao, "saloes/fiodesol/inicio.html")
-        self.assertTemplateUsed(confeitaria, "confeitarias/mesa-de-amora/inicio.html")
-        for arquivo in ("saloes/fiodesol/inicio.css", "saloes/fiodesol/inicio.js"):
-            self.assertContains(salao, f'"/static/{arquivo}"')
-            self.assertNotContains(confeitaria, f'"/static/{arquivo}"')
-            self.assertTrue(finders.find(arquivo), arquivo)
-        css_confeitaria = "confeitarias/mesa-de-amora/inicio.css"
-        self.assertContains(confeitaria, f'"/static/{css_confeitaria}"')
-        self.assertNotContains(salao, f'"/static/{css_confeitaria}"')
-        self.assertContains(confeitaria, "Mesa de Amora")
-        self.assertNotContains(salao, "Mesa de Amora")
-        self.assertNotContains(confeitaria, "Fio de Sol")
-        site = settings.VITRINES.por_dominio[self.dominio]
-        for arquivo in (site["photo"], site["recipes"], css_confeitaria, "fiodesol/sol.svg"):
-            self.assertTrue(finders.find(arquivo), arquivo)
-
-    def test_consulta_preenche_whatsapp_com_datas_e_opcoes_validas(self):
-        dia = timezone.localdate() + timedelta(days=1)
-        dados = {"produto": "Limão com iogurte", "tamanho": "Pequeno — 8 fatias", "data": dia.isoformat()}
-        pagina = self.client.get("/", dados, HTTP_HOST=self.dominio)
-        url = urlsplit(pagina.context["link_whatsapp"])
-        self.assertEqual((url.scheme, url.netloc, url.path), ("https", "wa.me", "/"))
-        mensagem, = parse_qs(url.query)["text"]
-        for trecho in (dados["produto"], dados["tamanho"], dia.strftime("%d/%m/%Y")):
-            self.assertIn(trecho, mensagem)
-        for mudanca in ({"produto": "inexistente"}, {"tamanho": "especial"}, {"data": "2000-01-01"}):
-            erro = self.client.get("/", dados | mudanca, HTTP_HOST=self.dominio)
-            self.assertTrue(erro.context["pedido"].errors)
-            self.assertNotContains(erro, "https://wa.me/")
+    def test_registro_vazio(self):
+        registro = carregar_registro(self.raiz)
+        self.assertFalse(registro.por_dominio)
+        self.assertFalse(registro.por_slug)

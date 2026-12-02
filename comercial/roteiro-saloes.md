@@ -6,7 +6,7 @@ Use uma mensagem por vez. Registre em particular o canal em que a empresa recebe
 
 **Descoberta.** Se a pessoa disser que explica tudo pelo WhatsApp, explore o exemplo dela. “Qual foi a última pergunta que você teve de responder mais de uma vez?” Se a resposta for a diferença entre dois procedimentos, devolva o que entendeu. “Então, mesmo depois de ver as fotos, a cliente ainda precisa perguntar qual opção combina com o que ela quer. Entendi direito?”
 
-**Demonstração.** “Posso te mostrar como ficariam essas duas opções lado a lado no celular, com um botão para a cliente falar com vocês já indicando a que escolheu?” Para a primeira conversa, use o Fio de Sol. Se o salão quiser uma prévia personalizada, use o material que ele tiver autorização para publicar. Peça à pessoa que abra no próprio celular e tente chegar ao contato a partir de um serviço. [Abrir o Fio de Sol](https://fiodesol.3esltech.com/)
+**Demonstração.** “Posso te mostrar como ficariam essas duas opções lado a lado no celular, com um botão para a cliente falar com vocês já indicando a que escolheu?” Se o salão quiser uma prévia personalizada, use o material que ele tiver autorização para publicar. Peça à pessoa que abra no próprio celular e tente chegar ao contato a partir de um serviço.
 
 **Se já usa Instagram.** “Qual informação você gostaria que a cliente encontrasse logo depois de tocar no link da bio?” Só avance se o responsável identificar algo que mereça uma página.
 
